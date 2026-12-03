@@ -1,0 +1,4 @@
+# Busca complexa (indices em year e on_sentry_list): uniao (OU) sem registros repetidos
+KEY|year|2028
+KEY|year|2031
+KEY|on_sentry_list|true

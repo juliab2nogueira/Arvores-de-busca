@@ -1,0 +1,4 @@
+# Busca simples (indice em unidade): chave existente, inexistente e repetida
+KEY|unidade|Ministério das Mulheres
+KEY|unidade|Ministério inexistente
+KEY|unidade|Ministério das Mulheres

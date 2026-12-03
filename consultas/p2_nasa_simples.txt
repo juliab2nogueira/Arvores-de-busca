@@ -1,0 +1,5 @@
+# Busca simples (indice em year): chaves existentes, uma inexistente (2099) e uma repetida (2028)
+KEY|year|2028
+KEY|year|2031
+KEY|year|2099
+KEY|year|2028

@@ -1,326 +1,234 @@
-#include "rubro_negra.h"
 #include <stdlib.h>
+#include "../include/rubro_negra.h"
+#include "../include/binio.h"
 
-typedef enum {
-    COR_PRETO = 0,
-    COR_VERMELHO = 1
-} CorNo;
+#define PROF_MAX 256
 
-typedef struct no_rb_ {
-    REGISTRO_INDICE *reg;
-    CorNo cor;
-    struct no_rb_ *esq;
-    struct no_rb_ *dir;
-    struct no_rb_ *pai;
-} NO_RB;
+enum { VERMELHO = 0, PRETO = 1 };
 
-struct rb_ {
-    NO_RB *raiz;
-    TipoChave tipo;
-    int tamanho;
-    MetricasArvore metricas;
+typedef struct no {
+    CHAVE chave;
+    OFFSETS offs;
+    int cor;
+    struct no *esq, *dir, *pai;
+} NO;
+
+struct rubro_negra {
+    NO *raiz;
+    long n_chaves;
+    ARV_STATS st;
 };
 
-static bool eh_vermelho(const NO_RB *no) {
-    return no != NULL && no->cor == COR_VERMELHO;
+static void no_liberar(NO *n) {
+    chave_liberar(&n->chave);
+    offsets_liberar(&n->offs);
+    free(n);
 }
 
-static void definir_cor(RUBRO_NEGRA *rb, NO_RB *no, CorNo nova_cor) {
-    if (no != NULL && no->cor != nova_cor) {
-        no->cor = nova_cor;
-        rb->metricas.recoloracoes++;
+static void liberar_rec(NO *n) {
+    if (!n) return;
+    liberar_rec(n->esq);
+    liberar_rec(n->dir);
+    no_liberar(n);
+}
+
+static NO *no_criar(const CHAVE *k, off_t off) {
+    NO *n = calloc(1, sizeof *n);
+    if (!n) return NULL;
+    if (!chave_copiar(&n->chave, k)) { free(n); return NULL; }
+    offsets_iniciar(&n->offs);
+    if (!offsets_adicionar(&n->offs, off)) { no_liberar(n); return NULL; }
+    n->cor = VERMELHO;                       /* cor inicial do nó novo não conta como recoloração */
+    return n;
+}
+
+RUBRO_NEGRA *rb_criar(void) { return calloc(1, sizeof(RUBRO_NEGRA)); }
+
+void rb_apagar(RUBRO_NEGRA **a) {
+    if (!a || !*a) return;
+    liberar_rec((*a)->raiz);
+    free(*a);
+    *a = NULL;
+}
+
+/* Só conta mudanças efetivas de cor. */
+static void pintar(RUBRO_NEGRA *a, NO *n, int cor) {
+    if (n->cor != cor) {
+        n->cor = cor;
+        a->st.recolors++;
     }
 }
 
-static NO_RB *no_criar(TipoChave tipo, ValorChave chave, long offset) {
-    NO_RB *novo = (NO_RB *)malloc(sizeof(NO_RB));
-    if (novo == NULL) return NULL;
-
-    novo->reg = reg_criar(tipo, chave, offset);
-    if (novo->reg == NULL) {
-        free(novo);
-        return NULL;
-    }
-
-    novo->cor = COR_VERMELHO; /* Todo novo nó entra vermelho */
-    novo->esq = NULL;
-    novo->dir = NULL;
-    novo->pai = NULL;
-    return novo;
-}
-
-static void rotacao_esquerda(RUBRO_NEGRA *rb, NO_RB *x) {
-    NO_RB *y = x->dir;
+static void rot_esq(RUBRO_NEGRA *a, NO *x) {
+    NO *y = x->dir;
     x->dir = y->esq;
-    if (y->esq != NULL) {
-        y->esq->pai = x;
-    }
-
+    if (y->esq) y->esq->pai = x;
     y->pai = x->pai;
-    if (x->pai == NULL) {
-        rb->raiz = y;
-    } else if (x == x->pai->esq) {
-        x->pai->esq = y;
-    } else {
-        x->pai->dir = y;
-    }
-
+    if (!x->pai) a->raiz = y;
+    else if (x == x->pai->esq) x->pai->esq = y;
+    else x->pai->dir = y;
     y->esq = x;
     x->pai = y;
-    rb->metricas.rotacoes++;
+    a->st.rotacoes++;
 }
 
-static void rotacao_direita(RUBRO_NEGRA *rb, NO_RB *y) {
-    NO_RB *x = y->esq;
+static void rot_dir(RUBRO_NEGRA *a, NO *y) {
+    NO *x = y->esq;
     y->esq = x->dir;
-    if (x->dir != NULL) {
-        x->dir->pai = y;
-    }
-
+    if (x->dir) x->dir->pai = y;
     x->pai = y->pai;
-    if (y->pai == NULL) {
-        rb->raiz = x;
-    } else if (y == y->pai->esq) {
-        y->pai->esq = x;
-    } else {
-        y->pai->dir = x;
-    }
-
+    if (!y->pai) a->raiz = x;
+    else if (y == y->pai->esq) y->pai->esq = x;
+    else y->pai->dir = x;
     x->dir = y;
     y->pai = x;
-    rb->metricas.rotacoes++;
+    a->st.rotacoes++;
 }
 
-static void corrigir_insercao(RUBRO_NEGRA *rb, NO_RB *z) {
-    while (z != rb->raiz && eh_vermelho(z->pai)) {
-        NO_RB *pai = z->pai;
-        NO_RB *avo = pai->pai;
-
-        if (pai == avo->esq) {
-            NO_RB *tio = avo->dir;
-
-            if (eh_vermelho(tio)) {
-                /* Caso 1: Tio vermelho -> apenas recoloração */
-                definir_cor(rb, pai, COR_PRETO);
-                definir_cor(rb, tio, COR_PRETO);
-                definir_cor(rb, avo, COR_VERMELHO);
-                z = avo;
+static void corrigir(RUBRO_NEGRA *a, NO *z) {
+    while (z->pai && z->pai->cor == VERMELHO) {
+        NO *p = z->pai;
+        NO *g = p->pai;                       /* existe: a raiz é preta, logo p não é a raiz */
+        if (p == g->esq) {
+            NO *tio = g->dir;
+            if (tio && tio->cor == VERMELHO) {            /* caso 1: recolorir */
+                pintar(a, p, PRETO);
+                pintar(a, tio, PRETO);
+                pintar(a, g, VERMELHO);
+                z = g;
             } else {
-                /* Caso 2: Tio preto e z é filho direito -> rotação esquerda no pai */
-                if (z == pai->dir) {
-                    z = pai;
-                    rotacao_esquerda(rb, z);
-                    pai = z->pai;
-                    avo = pai->pai;
+                if (z == p->dir) {                         /* caso 2: vira caso 3 */
+                    z = p;
+                    rot_esq(a, z);
+                    p = z->pai;
                 }
-                /* Caso 3: Tio preto e z é filho esquerdo -> recoloração + rotação direita no avô */
-                definir_cor(rb, pai, COR_PRETO);
-                definir_cor(rb, avo, COR_VERMELHO);
-                rotacao_direita(rb, avo);
+                pintar(a, p, PRETO);                       /* caso 3 */
+                pintar(a, g, VERMELHO);
+                rot_dir(a, g);
             }
         } else {
-            NO_RB *tio = avo->esq;
-
-            if (eh_vermelho(tio)) {
-                /* Caso 1 espelhado */
-                definir_cor(rb, pai, COR_PRETO);
-                definir_cor(rb, tio, COR_PRETO);
-                definir_cor(rb, avo, COR_VERMELHO);
-                z = avo;
+            NO *tio = g->esq;
+            if (tio && tio->cor == VERMELHO) {
+                pintar(a, p, PRETO);
+                pintar(a, tio, PRETO);
+                pintar(a, g, VERMELHO);
+                z = g;
             } else {
-                /* Caso 2 espelhado */
-                if (z == pai->esq) {
-                    z = pai;
-                    rotacao_direita(rb, z);
-                    pai = z->pai;
-                    avo = pai->pai;
+                if (z == p->esq) {
+                    z = p;
+                    rot_dir(a, z);
+                    p = z->pai;
                 }
-                /* Caso 3 espelhado */
-                definir_cor(rb, pai, COR_PRETO);
-                definir_cor(rb, avo, COR_VERMELHO);
-                rotacao_esquerda(rb, avo);
+                pintar(a, p, PRETO);
+                pintar(a, g, VERMELHO);
+                rot_esq(a, g);
             }
         }
     }
-
-    definir_cor(rb, rb->raiz, COR_PRETO);
+    pintar(a, a->raiz, PRETO);
 }
 
-RUBRO_NEGRA *rb_criar(TipoChave tipo) {
-    RUBRO_NEGRA *rb = (RUBRO_NEGRA *)calloc(1, sizeof(RUBRO_NEGRA));
-    if (rb != NULL) {
-        rb->tipo = tipo;
+int rb_inserir(RUBRO_NEGRA *a, const CHAVE *k, off_t offset) {
+    NO *pai = NULL, *cur = a->raiz;
+    int c = 0;
+    while (cur) {
+        c = chave_comparar(k, &cur->chave);
+        a->st.comp_insercao++;
+        if (c == 0)                                   /* chave repetida: só acrescenta o offset */
+            return offsets_adicionar(&cur->offs, offset) ? 0 : -1;
+        pai = cur;
+        cur = (c < 0) ? cur->esq : cur->dir;
     }
-    return rb;
+    NO *z = no_criar(k, offset);
+    if (!z) return -1;
+    z->pai = pai;
+    if (!pai) a->raiz = z;
+    else if (c < 0) pai->esq = z;
+    else pai->dir = z;
+    a->n_chaves++;
+    corrigir(a, z);
+    return 0;
 }
 
-static void apagar_no(NO_RB *r) {
-    if (r == NULL) return;
-    apagar_no(r->esq);
-    apagar_no(r->dir);
-    reg_apagar(&r->reg);
-    free(r);
-}
-
-void rb_apagar(RUBRO_NEGRA **rb) {
-    if (rb == NULL || *rb == NULL) return;
-    apagar_no((*rb)->raiz);
-    free(*rb);
-    *rb = NULL;
-}
-
-bool rb_inserir(RUBRO_NEGRA *rb, ValorChave chave, long offset) {
-    if (rb == NULL) return false;
-
-    NO_RB *pai = NULL;
-    NO_RB *atual = rb->raiz;
-
-    while (atual != NULL) {
-        pai = atual;
-        rb->metricas.comparacoes_insercao++;
-        int cmp = reg_comparar_chave(atual->reg, rb->tipo, chave);
-
-        if (cmp < 0) {
-            atual = atual->esq;
-        } else if (cmp > 0) {
-            atual = atual->dir;
-        } else {
-            /* Chave já existente: anexa offset sem alterar estrutura ou cores */
-            return reg_adicionar_offset(atual->reg, offset);
-        }
-    }
-
-    NO_RB *novo = no_criar(rb->tipo, chave, offset);
-    if (novo == NULL) return false;
-
-    novo->pai = pai;
-    if (pai == NULL) {
-        rb->raiz = novo;
-    } else {
-        int cmp = reg_comparar_regs(novo->reg, pai->reg);
-        if (cmp < 0) {
-            pai->esq = novo;
-        } else {
-            pai->dir = novo;
-        }
-    }
-
-    rb->tamanho++;
-    corrigir_insercao(rb, novo);
-    return true;
-}
-
-const long *rb_buscar(RUBRO_NEGRA *rb, ValorChave chave, int *qtd_offsets) {
-    if (qtd_offsets != NULL) *qtd_offsets = 0;
-    if (rb == NULL) return NULL;
-
-    NO_RB *atual = rb->raiz;
-    while (atual != NULL) {
-        rb->metricas.comparacoes_busca++;
-        int cmp = reg_comparar_chave(atual->reg, rb->tipo, chave);
-        if (cmp == 0) {
-            return reg_get_offsets(atual->reg, qtd_offsets);
-        }
-        atual = (cmp < 0) ? atual->esq : atual->dir;
+const OFFSETS *rb_buscar(RUBRO_NEGRA *a, const CHAVE *k) {
+    NO *n = a->raiz;
+    while (n) {
+        int c = chave_comparar(k, &n->chave);
+        a->st.comp_busca++;
+        if (c == 0) return &n->offs;
+        n = (c < 0) ? n->esq : n->dir;
     }
     return NULL;
 }
 
-int rb_tamanho(const RUBRO_NEGRA *rb) {
-    return rb == NULL ? 0 : rb->tamanho;
+long rb_num_chaves(const RUBRO_NEGRA *a) { return a->n_chaves; }
+ARV_STATS rb_stats(const RUBRO_NEGRA *a) { return a->st; }
+
+static int altura_rec(const NO *n) {
+    if (!n) return -1;
+    int e = altura_rec(n->esq), d = altura_rec(n->dir);
+    return 1 + (e > d ? e : d);
 }
 
-/* Convenção: árvore vazia = 0, folha = 1 (mesma da ABB e AVL) */
-static int altura_no(const NO_RB *r) {
-    if (r == NULL) return 0;
-    int he = altura_no(r->esq);
-    int hd = altura_no(r->dir);
-    return 1 + (he > hd ? he : hd);
-}
+int rb_altura(const RUBRO_NEGRA *a) { return altura_rec(a->raiz); }
 
-int rb_altura(const RUBRO_NEGRA *rb) {
-    return rb == NULL ? 0 : altura_no(rb->raiz);
-}
+/* ---- persistência: pré-ordem; chave, offsets, cor, flags (bit0 = esq, bit1 = dir) ---- */
 
-MetricasArvore rb_get_metricas(const RUBRO_NEGRA *rb) {
-    MetricasArvore vazia = {0, 0, 0, 0};
-    return rb == NULL ? vazia : rb->metricas;
-}
-
-void rb_resetar_metricas(RUBRO_NEGRA *rb) {
-    if (rb != NULL) {
-        rb->metricas.comparacoes_insercao = 0;
-        rb->metricas.comparacoes_busca = 0;
-        rb->metricas.rotacoes = 0;
-        rb->metricas.recoloracoes = 0;
-    }
-}
-
-static void salvar_pre_ordem(const NO_RB *r, FILE *fp) {
-    unsigned char existe = (r != NULL) ? 1 : 0;
-    fwrite(&existe, sizeof(unsigned char), 1, fp);
-    if (r == NULL) return;
-
-    unsigned char cor = (unsigned char)r->cor;
-    fwrite(&cor, sizeof(unsigned char), 1, fp);
-    reg_salvar_dados(fp, r->reg);
-    salvar_pre_ordem(r->esq, fp);
-    salvar_pre_ordem(r->dir, fp);
-}
-
-void rb_salvar_nos(const RUBRO_NEGRA *rb, FILE *fp) {
-    if (rb == NULL || fp == NULL) return;
-    fwrite(&rb->tamanho, sizeof(int), 1, fp);
-    salvar_pre_ordem(rb->raiz, fp);
-}
-
-static NO_RB *carregar_pre_ordem(TipoChave tipo, NO_RB *pai, FILE *fp, bool *erro) {
-    unsigned char existe = 0;
-    if (fread(&existe, sizeof(unsigned char), 1, fp) != 1) {
-        *erro = true;
-        return NULL;
-    }
-    if (!existe) return NULL;
-
-    NO_RB *n = (NO_RB *)malloc(sizeof(NO_RB));
-    if (n == NULL) {
-        *erro = true;
-        return NULL;
-    }
-
-    unsigned char cor = 0;
-    if (fread(&cor, sizeof(unsigned char), 1, fp) != 1) {
-        free(n);
-        *erro = true;
-        return NULL;
-    }
-    n->cor = (CorNo)cor;
-    n->pai = pai;
-
-    n->reg = reg_carregar_dados(fp, tipo);
-    if (n->reg == NULL) {
-        free(n);
-        *erro = true;
-        return NULL;
-    }
-    n->esq = carregar_pre_ordem(tipo, n, fp, erro);
-    n->dir = carregar_pre_ordem(tipo, n, fp, erro);
-    return n;
-}
-
-bool rb_carregar_nos(RUBRO_NEGRA *rb, FILE *fp) {
-    if (rb == NULL || fp == NULL) return false;
-    apagar_no(rb->raiz);
-    rb->raiz = NULL;
-
-    if (fread(&rb->tamanho, sizeof(int), 1, fp) != 1) return false;
-    bool erro = false;
-    rb->raiz = carregar_pre_ordem(rb->tipo, NULL, fp, &erro);
-    if (erro) {
-        apagar_no(rb->raiz);
-        rb->raiz = NULL;
-        rb->tamanho = 0;
+static bool salvar_rec(const NO *n, FILE *f) {
+    if (!n) return true;
+    if (!chave_salvar(f, &n->chave) || !offsets_salvar(f, &n->offs)
+        || !bin_w_u8(f, (unsigned)n->cor)
+        || !bin_w_u8(f, (n->esq ? 1u : 0u) | (n->dir ? 2u : 0u)))
         return false;
+    return salvar_rec(n->esq, f) && salvar_rec(n->dir, f);
+}
+
+bool rb_salvar(const RUBRO_NEGRA *a, FILE *f) { return salvar_rec(a->raiz, f); }
+
+/* Devolve o nó e, em *bh, a altura negra da subárvore (confere as propriedades rubro-negras). */
+static NO *carregar_rec(FILE *f, ChaveTipo tipo, uint64_t *restam, int prof, long *cont, int *bh) {
+    if (prof > PROF_MAX || *restam == 0) return NULL;
+    (*restam)--;
+    NO *n = calloc(1, sizeof *n);
+    if (!n) return NULL;
+    unsigned cor, fl;
+    if (!chave_carregar(f, tipo, &n->chave) || !offsets_carregar(f, &n->offs)
+        || !bin_r_u8(f, &cor) || !bin_r_u8(f, &fl) || cor > 1 || fl > 3) {
+        chave_liberar(&n->chave);
+        offsets_liberar(&n->offs);
+        free(n);
+        return NULL;
     }
-    return true;
+    n->cor = (int)cor;
+    (*cont)++;
+    int be = 1, bd = 1;                       /* NULL conta como preto: altura negra 1 */
+    if (fl & 1) {
+        n->esq = carregar_rec(f, tipo, restam, prof + 1, cont, &be);
+        if (!n->esq) goto erro;
+        n->esq->pai = n;
+    }
+    if (fl & 2) {
+        n->dir = carregar_rec(f, tipo, restam, prof + 1, cont, &bd);
+        if (!n->dir) goto erro;
+        n->dir->pai = n;
+    }
+    if (be != bd) goto erro;
+    if (n->cor == VERMELHO && ((n->esq && n->esq->cor == VERMELHO) || (n->dir && n->dir->cor == VERMELHO)))
+        goto erro;
+    *bh = be + (n->cor == PRETO ? 1 : 0);
+    return n;
+erro:
+    liberar_rec(n);
+    return NULL;
+}
+
+RUBRO_NEGRA *rb_carregar(FILE *f, ChaveTipo tipo, uint64_t n_nos) {
+    RUBRO_NEGRA *a = rb_criar();
+    if (!a) return NULL;
+    if (n_nos == 0) return a;
+    uint64_t restam = n_nos;
+    int bh;
+    a->raiz = carregar_rec(f, tipo, &restam, 0, &a->n_chaves, &bh);
+    if (!a->raiz || restam != 0 || a->raiz->cor != PRETO) { rb_apagar(&a); return NULL; }
+    return a;
 }

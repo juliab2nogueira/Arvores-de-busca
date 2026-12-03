@@ -1,0 +1,279 @@
+Solicitação;Atividade;Data/Hora Abertura;SLA;Data/Hora Fechamento;Grupo;Situação;Unidade
+225029;Acionar garantia de equipamento;02/10/2025 15:51;08h00m;19/01/2026 16:51;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+256882;Solicitar ou revogar acesso a pasta corporativa;31/12/2025 10:46;04h00m;02/01/2026 16:56;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+257152;Vincular ou desvincular e-mail de caixa compartilhada;05/01/2026 09:07;04h00m;05/01/2026 10:07;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+257292;Vincular ou desvincular e-mail de caixa compartilhada;05/01/2026 10:25;04h00m;05/01/2026 10:42;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+257455;Vincular ou desvincular e-mail de caixa compartilhada;05/01/2026 11:58;04h00m;05/01/2026 12:51;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+257562;Mapear ou remover impressora - Automação;05/01/2026 14:25;08h00m;06/01/2026 09:55;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+257583;Instalar ou desinstalar computador;05/01/2026 14:38;08h00m;05/01/2026 14:40;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+257587;Instalar ou desinstalar computador;05/01/2026 14:41;08h00m;05/01/2026 14:42;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+257593;Solicitar acesso a impressora (Adicionar impressora no perfil de usuário);05/01/2026 14:48;08h00m;05/01/2026 15:43;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+257622;Atualização Cadastral;05/01/2026 15:03;56h00m;05/01/2026 15:04;Desenvolvimento: Novos Fluxos e Formulários;Fechada;Ministério das Mulheres
+257880;Bloquear ou desbloquear endereço de Internet;06/01/2026 09:41;04h00m;07/01/2026 17:44;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+257914;Verificar erro em computador;06/01/2026 10:03;02h00m;14/01/2026 18:16;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+257922;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);06/01/2026 10:07;04h00m;06/01/2026 11:04;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+258059;Verificar indisponibilidade de conexão de Internet;06/01/2026 11:29;04h00m;07/01/2026 17:28;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+258150;Verificar erro em computador;06/01/2026 13:43;02h00m;06/01/2026 13:47;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258530;Reiniciar ou desbloquear de senha;07/01/2026 10:22;02h00m;07/01/2026 10:37;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+258542;Configurar computador;07/01/2026 10:28;08h00m;07/01/2026 11:28;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258571;Mapear ou remover impressora - Automação;07/01/2026 10:49;08h00m;07/01/2026 11:30;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258593;Solicitar acesso a impressora (Adicionar impressora no perfil de usuário);07/01/2026 11:04;08h00m;07/01/2026 14:41;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258595;Instalar ou desinstalar computador;07/01/2026 11:06;08h00m;08/01/2026 14:22;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258607;Instalar ou desinstalar computador;07/01/2026 11:09;08h00m;08/01/2026 14:22;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258609;Instalar ou desinstalar computador;07/01/2026 11:11;08h00m;08/01/2026 14:23;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258611;Instalar ou desinstalar computador;07/01/2026 11:13;08h00m;08/01/2026 14:23;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258615;Instalar ou desinstalar computador;07/01/2026 11:15;08h00m;08/01/2026 14:23;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258617;Verificar erro em computador;07/01/2026 11:17;02h00m;07/01/2026 17:26;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+258621;Instalar ou desinstalar computador;07/01/2026 11:18;08h00m;08/01/2026 14:24;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258622;Instalar ou desinstalar computador;07/01/2026 11:19;08h00m;08/01/2026 14:25;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258625;Instalar ou desinstalar computador;07/01/2026 11:21;08h00m;08/01/2026 14:25;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258626;Instalar ou desinstalar computador;07/01/2026 11:23;08h00m;08/01/2026 14:25;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258629;Instalar ou desinstalar computador;07/01/2026 11:26;08h00m;08/01/2026 14:21;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258635;Instalar ou desinstalar computador;07/01/2026 11:29;08h00m;08/01/2026 14:21;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258640;Instalar ou desinstalar computador;07/01/2026 11:32;08h00m;08/01/2026 14:20;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258651;Solicitar licença de produto Microsoft 365;07/01/2026 11:36;04h00m;13/01/2026 16:28;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+258653;Instalar ou desinstalar computador;07/01/2026 11:37;08h00m;08/01/2026 14:20;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258656;Instalar ou desinstalar computador;07/01/2026 11:40;08h00m;08/01/2026 14:19;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258657;Instalar ou desinstalar computador;07/01/2026 11:43;08h00m;08/01/2026 14:18;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258660;Instalar ou desinstalar computador;07/01/2026 11:45;08h00m;08/01/2026 14:17;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258663;Instalar ou desinstalar computador;07/01/2026 11:48;08h00m;08/01/2026 14:17;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258666;Instalar ou desinstalar computador;07/01/2026 11:50;08h00m;08/01/2026 14:16;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258827;Verificar erro em computador;07/01/2026 15:12;02h00m;07/01/2026 15:17;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+258846;Configurar computador;07/01/2026 15:22;08h00m;07/01/2026 16:40;Executores: 1º Nível;Fechada;Ministério das Mulheres
+258896;Atualização Cadastral;07/01/2026 16:17;56h00m;07/01/2026 16:18;Desenvolvimento: Novos Fluxos e Formulários;Fechada;Ministério das Mulheres
+258929;Alterar atributos da conta de e-mail;07/01/2026 16:57;04h00m;08/01/2026 10:28;Executores: 1º Nível;Fechada;Ministério das Mulheres
+259137;Vincular ou desvincular e-mail de caixa compartilhada;08/01/2026 11:02;04h00m;08/01/2026 12:05;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259146;Vincular ou desvincular e-mail de caixa compartilhada;08/01/2026 11:05;04h00m;08/01/2026 12:46;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259169;Vincular ou desvincular e-mail de caixa compartilhada;08/01/2026 11:16;04h00m;08/01/2026 12:47;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259222;Vincular ou desvincular e-mail de caixa compartilhada;08/01/2026 12:08;04h00m;08/01/2026 12:48;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259311;Mapear ou remover impressora - Automação;08/01/2026 14:43;08h00m;08/01/2026 15:10;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+259399;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);08/01/2026 15:48;04h00m;08/01/2026 15:52;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259755;Criar caixa de e-mail compartilhada;09/01/2026 13:43;08h00m;09/01/2026 13:52;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259761;Criar caixa de e-mail compartilhada;09/01/2026 13:50;08h00m;09/01/2026 15:10;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259764;Criar caixa de e-mail compartilhada;09/01/2026 13:52;08h00m;09/01/2026 15:12;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259767;Criar caixa de e-mail compartilhada;09/01/2026 13:55;08h00m;09/01/2026 15:12;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259769;Criar caixa de e-mail compartilhada;09/01/2026 13:57;08h00m;09/01/2026 15:23;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259811;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);09/01/2026 14:30;04h00m;13/01/2026 16:47;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259833;Vincular ou desvincular e-mail de caixa compartilhada;09/01/2026 14:48;04h00m;09/01/2026 15:00;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+259874;Verificar erro em computador;09/01/2026 15:21;02h00m;12/01/2026 15:09;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+259886;Remanejar computador;09/01/2026 15:32;08h00m;09/01/2026 16:04;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+259889;Verificar erro em computador;09/01/2026 15:34;02h00m;14/01/2026 10:16;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+259915;Remanejar computador;09/01/2026 16:04;08h00m;09/01/2026 16:08;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+260161;Solicitar ou revogar acesso a pasta corporativa;12/01/2026 10:15;04h00m;12/01/2026 13:27;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+260210;Configurar computador;12/01/2026 10:41;08h00m;12/01/2026 11:01;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+260236;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);12/01/2026 10:59;04h00m;13/01/2026 17:02;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+260250;Verificar erro em computador;12/01/2026 11:06;02h00m;12/01/2026 11:15;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+260268;Formatar computador;12/01/2026 11:16;08h00m;12/01/2026 17:59;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+260286;Vincular ou desvincular e-mail de caixa compartilhada;12/01/2026 11:22;04h00m;12/01/2026 11:51;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+260335;Verificar erro em computador;12/01/2026 11:47;02h00m;14/01/2026 10:15;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+260352;Dúvida e Orientações;12/01/2026 12:00;04h00m;12/01/2026 17:04;Executores: 1º Nível;Fechada;Ministério das Mulheres
+260377;Vincular ou desvincular e-mail de caixa compartilhada;12/01/2026 12:24;04h00m;14/01/2026 14:03;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+260597;Verificar erro em computador;12/01/2026 15:30;02h00m;14/01/2026 10:15;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+260621;Solicitar ou revogar acesso a pasta corporativa;12/01/2026 15:44;04h00m;13/01/2026 10:44;Executores: 1º Nível;Fechada;Ministério das Mulheres
+260882;Instalar ou desinstalar computador;13/01/2026 09:45;08h00m;14/01/2026 11:26;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+260899;Vincular ou desvincular e-mail de caixa compartilhada;13/01/2026 09:52;04h00m;13/01/2026 11:00;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+260938;Solicitar ou revogar acesso a pasta corporativa;13/01/2026 10:17;04h00m;13/01/2026 12:10;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+260960;Instalar ou desinstalar computador;13/01/2026 10:27;08h00m;13/01/2026 16:48;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+261065;Formatar computador;13/01/2026 11:20;08h00m;13/01/2026 16:52;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+261422;Verificar erro em computador;13/01/2026 15:15;02h00m;14/01/2026 10:13;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+261485;Solicitar licença de produto Microsoft 365;13/01/2026 15:50;04h00m;15/01/2026 09:20;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+261551;Vincular ou desvincular e-mail de caixa compartilhada;13/01/2026 16:50;04h00m;14/01/2026 12:48;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+261747;Verificar erro em computador;14/01/2026 10:18;02h00m;14/01/2026 18:26;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+261823;Vincular ou desvincular e-mail de caixa compartilhada;14/01/2026 10:52;04h00m;14/01/2026 11:49;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+261908;Instalar ou desinstalar Periféricos;14/01/2026 11:59;08h00m;14/01/2026 12:12;Executores: 1º Nível;Fechada;Ministério das Mulheres
+262048;Vincular ou desvincular e-mail de caixa compartilhada;14/01/2026 14:57;04h00m;14/01/2026 15:46;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+262100;Verificar erro em computador;14/01/2026 15:32;02h00m;14/01/2026 15:36;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262105;Configurar computador;14/01/2026 15:37;08h00m;14/01/2026 18:21;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262118;Vincular ou desvincular e-mail de caixa compartilhada;14/01/2026 15:46;04h00m;14/01/2026 16:31;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+262202;Instalar ou Atualizar Softwares e Aplicativos - Não licenciados;14/01/2026 17:12;04h00m;15/01/2026 08:49;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262260;Instalar ou desinstalar Periféricos;15/01/2026 08:52;08h00m;15/01/2026 10:34;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262284;Mapear ou remover impressora - Automação;15/01/2026 09:19;08h00m;15/01/2026 10:16;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+262311;Verificar erro no envio ou recebimento de mensagem;15/01/2026 09:32;02h00m;15/01/2026 16:55;Executores: 3º Nível - Infraestrutura de TIC - Mensageria;Fechada;Ministério das Mulheres
+262319;Vincular ou desvincular e-mail de caixa compartilhada;15/01/2026 09:36;04h00m;15/01/2026 10:02;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+262331;Vincular ou desvincular e-mail de caixa compartilhada;15/01/2026 09:51;04h00m;15/01/2026 10:05;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+262444;Verificar erro no envio ou recebimento de mensagem;15/01/2026 10:46;02h00m;15/01/2026 15:21;Executores: 3º Nível - Infraestrutura de TIC - Mensageria;Fechada;Ministério das Mulheres
+262466;Configurar computador;15/01/2026 10:57;08h00m;19/01/2026 14:32;Executores: 1º Nível;Fechada;Ministério das Mulheres
+262479;Instalar ou desinstalar computador;15/01/2026 11:06;08h00m;15/01/2026 16:31;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262575;Instalar ou desinstalar computador;15/01/2026 11:59;08h00m;15/01/2026 17:12;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262593;Instalar ou desinstalar computador;15/01/2026 12:14;08h00m;15/01/2026 15:54;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262596;Instalar ou desinstalar computador;15/01/2026 12:20;08h00m;15/01/2026 16:32;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262598;Instalar ou desinstalar computador;15/01/2026 12:25;08h00m;15/01/2026 17:13;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262609;Instalar ou desinstalar computador;15/01/2026 12:44;08h00m;15/01/2026 17:14;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262619;Instalar ou desinstalar computador;15/01/2026 13:02;08h00m;15/01/2026 16:33;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262621;Instalar ou desinstalar computador;15/01/2026 13:02;08h00m;15/01/2026 17:21;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262623;Instalar ou desinstalar computador;15/01/2026 13:04;08h00m;15/01/2026 16:33;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262626;Instalar ou desinstalar computador;15/01/2026 13:09;08h00m;15/01/2026 17:19;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262627;Instalar ou desinstalar computador;15/01/2026 13:16;08h00m;15/01/2026 17:11;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262633;Instalar ou desinstalar computador;15/01/2026 13:25;08h00m;15/01/2026 17:11;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262634;Instalar ou desinstalar computador;15/01/2026 13:25;08h00m;15/01/2026 17:08;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262638;Instalar ou desinstalar computador;15/01/2026 13:30;08h00m;15/01/2026 17:24;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262640;Instalar ou desinstalar computador;15/01/2026 13:31;08h00m;15/01/2026 17:25;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262646;Instalar ou desinstalar computador;15/01/2026 13:37;08h00m;15/01/2026 17:23;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262655;Verificar erro em computador;15/01/2026 13:43;02h00m;15/01/2026 17:10;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262658;Instalar ou desinstalar computador;15/01/2026 13:44;08h00m;15/01/2026 17:07;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262670;Verificar erro em computador;15/01/2026 13:48;02h00m;15/01/2026 17:10;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262672;Instalar ou desinstalar computador;15/01/2026 13:50;08h00m;15/01/2026 17:20;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262681;Instalar ou desinstalar computador;15/01/2026 13:56;08h00m;15/01/2026 17:07;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262688;Instalar ou desinstalar computador;15/01/2026 14:04;08h00m;15/01/2026 17:07;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262695;Instalar ou desinstalar computador;15/01/2026 14:13;08h00m;15/01/2026 17:06;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262706;Instalar ou desinstalar computador;15/01/2026 14:20;08h00m;16/01/2026 08:35;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262715;Instalar ou desinstalar computador;15/01/2026 14:29;08h00m;15/01/2026 16:34;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262718;Instalar ou desinstalar computador;15/01/2026 14:35;08h00m;15/01/2026 16:34;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262723;Instalar ou desinstalar computador;15/01/2026 14:37;08h00m;16/01/2026 08:43;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262734;Instalar ou desinstalar computador;15/01/2026 14:41;08h00m;16/01/2026 08:43;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262778;Instalar ou desinstalar computador;15/01/2026 15:08;08h00m;16/01/2026 08:43;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262782;Instalar ou desinstalar computador;15/01/2026 15:11;08h00m;16/01/2026 08:42;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262790;Instalar ou desinstalar computador;15/01/2026 15:16;08h00m;16/01/2026 08:42;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262812;Instalar ou desinstalar computador;15/01/2026 15:31;08h00m;16/01/2026 08:41;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262815;Instalar ou desinstalar computador;15/01/2026 15:32;08h00m;16/01/2026 08:38;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262825;Instalar ou desinstalar computador;15/01/2026 15:38;08h00m;15/01/2026 15:53;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262833;Instalar ou desinstalar computador;15/01/2026 15:51;08h00m;15/01/2026 15:53;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262839;Instalar ou desinstalar computador;15/01/2026 15:56;08h00m;16/01/2026 08:38;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262850;Instalar ou desinstalar computador;15/01/2026 16:01;08h00m;16/01/2026 08:36;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262855;Instalar ou desinstalar computador;15/01/2026 16:04;08h00m;16/01/2026 08:36;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262860;Instalar ou desinstalar computador;15/01/2026 16:07;08h00m;16/01/2026 08:36;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262863;Instalar ou desinstalar computador;15/01/2026 16:10;08h00m;15/01/2026 17:18;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262866;Instalar ou desinstalar computador;15/01/2026 16:12;08h00m;15/01/2026 17:17;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262880;Instalar ou desinstalar computador;15/01/2026 16:23;08h00m;15/01/2026 17:16;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262881;Instalar ou desinstalar computador;15/01/2026 16:25;08h00m;15/01/2026 17:16;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262885;Instalar ou desinstalar computador;15/01/2026 16:27;08h00m;15/01/2026 17:05;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262886;Instalar ou desinstalar computador;15/01/2026 16:28;08h00m;15/01/2026 17:15;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262891;Instalar ou desinstalar computador;15/01/2026 16:33;08h00m;15/01/2026 17:04;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262947;Formatar computador;15/01/2026 17:41;08h00m;16/01/2026 10:19;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+262993;Instalar ou desinstalar computador;16/01/2026 08:50;08h00m;16/01/2026 09:47;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263010;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);16/01/2026 09:10;04h00m;16/01/2026 10:31;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+263043;Instalar ou desinstalar computador;16/01/2026 09:42;08h00m;16/01/2026 09:48;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263120;Criar caixa de e-mail compartilhada;16/01/2026 10:45;08h00m;16/01/2026 11:17;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+263130;Instalar ou desinstalar computador;16/01/2026 10:51;08h00m;16/01/2026 11:30;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263137;Instalar ou desinstalar computador;16/01/2026 11:02;08h00m;16/01/2026 11:29;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263144;Instalar ou desinstalar computador;16/01/2026 11:11;08h00m;16/01/2026 11:29;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263182;Vincular ou desvincular e-mail de caixa compartilhada;16/01/2026 11:38;04h00m;16/01/2026 12:08;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+263183;Vincular ou desvincular e-mail de caixa compartilhada;16/01/2026 11:38;04h00m;16/01/2026 12:09;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+263186;Vincular ou desvincular e-mail de caixa compartilhada;16/01/2026 11:39;04h00m;16/01/2026 12:10;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+263216;Instalar ou desinstalar computador;16/01/2026 11:59;08h00m;16/01/2026 12:31;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263233;Instalar ou desinstalar computador;16/01/2026 12:09;08h00m;16/01/2026 13:35;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263246;Instalar ou desinstalar computador;16/01/2026 12:24;08h00m;16/01/2026 12:32;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263341;Configurar computador;16/01/2026 15:12;08h00m;16/01/2026 18:34;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263472;Formatar computador;19/01/2026 08:20;08h00m;19/01/2026 15:27;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263517;Verificar erro em computador;19/01/2026 09:13;02h00m;19/01/2026 11:54;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+263588;Configurar software e aplicativos;19/01/2026 09:54;04h00m;19/01/2026 12:17;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+263662;Configurar computador;19/01/2026 10:36;08h00m;19/01/2026 15:10;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263724;Verificar erro em computador;19/01/2026 11:10;02h00m;19/01/2026 11:23;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263761;Formatar computador;19/01/2026 11:25;08h00m;19/01/2026 15:12;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263776;Verificar erro em computador;19/01/2026 11:33;02h00m;19/01/2026 16:50;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+263785;Verificar erro em computador;19/01/2026 11:37;02h00m;19/01/2026 12:04;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263883;Verificar erro em computador;19/01/2026 13:09;02h00m;19/01/2026 13:38;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263915;Formatar computador;19/01/2026 13:58;08h00m;20/01/2026 09:07;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+263921;Verificar erro em computador;19/01/2026 14:05;02h00m;19/01/2026 15:13;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+264028;Vincular ou desvincular e-mail de caixa compartilhada;19/01/2026 15:14;04h00m;19/01/2026 16:11;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+264141;Configurar computador;19/01/2026 16:50;08h00m;19/01/2026 17:02;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+264336;Atualização Cadastral;20/01/2026 10:52;56h00m;20/01/2026 10:53;Desenvolvimento: Novos Fluxos e Formulários;Fechada;Ministério das Mulheres
+264477;Configurar computador;20/01/2026 13:43;08h00m;20/01/2026 14:28;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+264620;Vincular ou desvincular e-mail de caixa compartilhada;20/01/2026 15:36;04h00m;20/01/2026 16:31;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+264623;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);20/01/2026 15:43;04h00m;20/01/2026 16:45;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+264696;Vincular ou desvincular e-mail de caixa compartilhada;20/01/2026 16:49;04h00m;21/01/2026 08:50;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+264705;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);20/01/2026 17:03;04h00m;20/01/2026 17:26;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+264819;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);21/01/2026 09:14;04h00m;21/01/2026 10:52;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+264869;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);21/01/2026 09:53;04h00m;21/01/2026 10:42;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+264906;Criar caixa de e-mail compartilhada;21/01/2026 10:13;08h00m;21/01/2026 10:38;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265037;Verificar erro em computador;21/01/2026 11:24;02h00m;22/01/2026 14:35;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+265039;Formatar computador;21/01/2026 11:25;08h00m;21/01/2026 13:55;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+265062;Mapear ou remover impressora - Automação;21/01/2026 11:47;08h00m;21/01/2026 11:54;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+265481;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);22/01/2026 09:37;04h00m;22/01/2026 14:57;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265488;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);22/01/2026 09:40;04h00m;22/01/2026 10:04;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265603;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);22/01/2026 11:09;04h00m;22/01/2026 12:15;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265624;Mapear ou remover impressora - Automação;22/01/2026 11:19;08h00m;23/01/2026 10:26;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+265685;Remanejar computador;22/01/2026 12:14;08h00m;22/01/2026 14:20;Executores: 2º Nível - Distrito Federal;Fechada;Ministério das Mulheres
+265778;Vincular ou desvincular e-mail de caixa compartilhada;22/01/2026 14:57;04h00m;22/01/2026 15:14;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265787;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);22/01/2026 15:03;04h00m;22/01/2026 16:04;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265802;Vincular ou desvincular e-mail de caixa compartilhada;22/01/2026 15:14;04h00m;22/01/2026 15:55;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265947;Reiniciar ou desbloquear de senha;23/01/2026 08:46;02h00m;23/01/2026 09:30;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265952;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 08:54;04h00m;23/01/2026 10:32;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265956;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 08:58;04h00m;23/01/2026 10:32;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265957;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 09:00;04h00m;23/01/2026 10:32;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265960;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 09:03;04h00m;23/01/2026 10:33;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265962;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 09:05;04h00m;23/01/2026 11:09;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265964;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 09:06;04h00m;23/01/2026 10:36;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265967;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 09:08;04h00m;23/01/2026 10:53;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265968;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 09:09;04h00m;23/01/2026 11:09;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265970;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 09:11;04h00m;23/01/2026 09:52;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265972;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 09:12;04h00m;23/01/2026 09:53;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265974;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);23/01/2026 09:13;04h00m;23/01/2026 09:54;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+265984;Mapear ou remover impressora - Automação;23/01/2026 09:24;08h00m;23/01/2026 10:26;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+266050;Mapear ou remover impressora - Automação;23/01/2026 10:06;08h00m;23/01/2026 10:22;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+266116;Vincular ou desvincular e-mail da lista de distribuição;23/01/2026 11:12;04h00m;23/01/2026 11:46;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+266217;Instalar ou desinstalar computador;23/01/2026 13:12;08h00m;23/01/2026 14:57;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+266262;Mapear ou remover impressora - Automação;23/01/2026 14:25;08h00m;23/01/2026 15:51;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+266280;Instalar ou desinstalar computador;23/01/2026 14:39;08h00m;23/01/2026 15:29;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+266298;Remanejar computador;23/01/2026 14:57;08h00m;23/01/2026 15:06;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+266317;Instalar ou desinstalar computador;23/01/2026 15:19;08h00m;23/01/2026 15:30;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+266321;Instalar ou Atualizar Softwares e Aplicativos - Não licenciados;23/01/2026 15:24;04h00m;23/01/2026 15:37;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+266472;Alterar atributos da conta de e-mail;26/01/2026 09:13;04h00m;26/01/2026 14:10;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+266563;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);26/01/2026 10:04;04h00m;26/01/2026 12:41;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+266590;Vincular ou desvincular e-mail de caixa compartilhada;26/01/2026 10:19;04h00m;26/01/2026 12:56;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+266657;Verificar erro em computador;26/01/2026 10:57;02h00m;26/01/2026 11:05;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+266958;Vincular ou desvincular e-mail de caixa compartilhada;26/01/2026 15:41;04h00m;26/01/2026 16:42;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+266963;Reiniciar ou desbloquear de senha;26/01/2026 15:48;02h00m;27/01/2026 08:17;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+266966;Instalar ou desinstalar computador;26/01/2026 15:50;08h00m;27/01/2026 17:12;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267062;Instalar ou desinstalar computador;26/01/2026 18:38;08h00m;26/01/2026 19:02;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267064;Instalar ou desinstalar computador;26/01/2026 18:44;08h00m;26/01/2026 19:02;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267066;Instalar ou desinstalar computador;26/01/2026 18:49;08h00m;26/01/2026 19:03;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267067;Instalar ou desinstalar computador;26/01/2026 18:51;08h00m;26/01/2026 19:03;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267069;Instalar ou desinstalar computador;26/01/2026 18:53;08h00m;26/01/2026 19:04;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267070;Instalar ou desinstalar computador;26/01/2026 18:56;08h00m;26/01/2026 19:08;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267071;Instalar ou desinstalar computador;26/01/2026 18:59;08h00m;26/01/2026 19:09;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267072;Instalar ou desinstalar computador;26/01/2026 19:01;08h00m;26/01/2026 19:33;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267073;Instalar ou desinstalar computador;26/01/2026 19:04;08h00m;27/01/2026 07:59;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267074;Instalar ou desinstalar computador;26/01/2026 19:07;08h00m;26/01/2026 19:34;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267075;Instalar ou desinstalar computador;26/01/2026 19:09;08h00m;26/01/2026 19:35;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267151;Vincular ou desvincular e-mail de caixa compartilhada;27/01/2026 09:21;04h00m;27/01/2026 11:24;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+267154;Configurar computador;27/01/2026 09:23;08h00m;27/01/2026 09:53;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+267160;Vincular ou desvincular e-mail de caixa compartilhada;27/01/2026 09:26;04h00m;27/01/2026 09:54;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+267519;Instalar ou desinstalar computador;27/01/2026 14:08;08h00m;27/01/2026 14:27;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267520;Instalar ou desinstalar computador;27/01/2026 14:10;08h00m;27/01/2026 14:31;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267528;Instalar ou desinstalar computador;27/01/2026 14:13;08h00m;27/01/2026 14:33;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267538;Instalar ou desinstalar computador;27/01/2026 14:19;08h00m;27/01/2026 14:32;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267541;Instalar ou desinstalar computador;27/01/2026 14:22;08h00m;27/01/2026 14:25;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267547;Instalar ou desinstalar computador;27/01/2026 14:25;08h00m;27/01/2026 14:34;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267556;Instalar ou desinstalar computador;27/01/2026 14:34;08h00m;27/01/2026 15:51;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267568;Configurar computador;27/01/2026 14:44;08h00m;27/01/2026 15:07;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+267574;Criar conta na plataforma Microsoft 365 (Criar Login e E-mail);27/01/2026 14:48;04h00m;27/01/2026 16:27;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+267645;Reiniciar ou desbloquear de senha;27/01/2026 15:34;02h00m;27/01/2026 16:48;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+267721;Instalar ou desinstalar computador;27/01/2026 16:35;08h00m;27/01/2026 17:09;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267723;Instalar ou desinstalar computador;27/01/2026 16:38;08h00m;27/01/2026 17:10;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267727;Instalar ou desinstalar computador;27/01/2026 16:41;08h00m;27/01/2026 17:10;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267731;Instalar ou desinstalar computador;27/01/2026 16:45;08h00m;27/01/2026 17:11;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+267840;Verificar erro em computador;28/01/2026 09:26;02h00m;28/01/2026 10:24;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+267896;Configurar computador;28/01/2026 10:12;08h00m;29/01/2026 14:18;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+267964;Migração/Configuração de Estação para COLABORAGOV;28/01/2026 10:55;16h00m;28/01/2026 15:49;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+267982;Migração/Configuração de Estação para COLABORAGOV;28/01/2026 11:05;16h00m;28/01/2026 15:34;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+267985;Migração/Configuração de Estação para COLABORAGOV;28/01/2026 11:06;16h00m;28/01/2026 15:36;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+267988;Migração/Configuração de Estação para COLABORAGOV;28/01/2026 11:08;16h00m;28/01/2026 15:37;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+267994;Migração/Configuração de Estação para COLABORAGOV;28/01/2026 11:10;16h00m;28/01/2026 15:48;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268050;Desinstalar Softwares e Aplicativos;28/01/2026 11:43;04h00m;30/01/2026 10:26;Executores: 2º Nível - Distrito Federal - Região 6;Fechada;Ministério das Mulheres
+268181;Mapear ou remover impressora - Automação;28/01/2026 14:39;08h00m;29/01/2026 15:50;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268290;Reiniciar ou desbloquear de senha;28/01/2026 16:32;02h00m;29/01/2026 10:25;Executores: 1º Nível;Fechada;Ministério das Mulheres
+268311;Instalar ou desinstalar computador;28/01/2026 17:13;08h00m;28/01/2026 18:50;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268403;Vincular ou desvincular e-mail de caixa compartilhada;29/01/2026 09:15;04h00m;29/01/2026 10:58;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+268404;Vincular ou desvincular e-mail de caixa compartilhada;29/01/2026 09:17;04h00m;29/01/2026 10:56;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+268436;Reiniciar ou desbloquear de senha;29/01/2026 09:47;02h00m;29/01/2026 10:01;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+268496;Vincular ou desvincular e-mail de caixa compartilhada;29/01/2026 10:24;04h00m;29/01/2026 10:29;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+268504;Vincular ou desvincular e-mail de caixa compartilhada;29/01/2026 10:30;04h00m;29/01/2026 11:06;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+268590;Instalar ou desinstalar computador;29/01/2026 11:25;08h00m;29/01/2026 15:51;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268592;Instalar ou desinstalar computador;29/01/2026 11:27;08h00m;29/01/2026 15:52;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268604;Instalar ou desinstalar computador;29/01/2026 11:34;08h00m;29/01/2026 15:51;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268619;Instalar ou desinstalar computador;29/01/2026 11:43;08h00m;29/01/2026 15:51;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268624;Migração/Configuração de Estação para COLABORAGOV;29/01/2026 11:47;16h00m;29/01/2026 15:50;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268631;Reiniciar ou desbloquear de senha;29/01/2026 11:53;02h00m;29/01/2026 12:31;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+268742;Reiniciar ou desbloquear de senha;29/01/2026 14:15;02h00m;29/01/2026 14:28;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+268878;Instalar ou desinstalar computador;29/01/2026 15:59;08h00m;29/01/2026 16:39;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268880;Instalar ou desinstalar computador;29/01/2026 16:01;08h00m;29/01/2026 16:04;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268887;Vincular ou desvincular e-mail de caixa compartilhada;29/01/2026 16:06;04h00m;29/01/2026 17:18;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+268890;Mapear impressora no computador;29/01/2026 16:10;08h00m;29/01/2026 17:45;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268900;Vincular ou desvincular e-mail de caixa compartilhada;29/01/2026 16:18;04h00m;29/01/2026 17:18;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+268904;Vincular ou desvincular e-mail de caixa compartilhada;29/01/2026 16:23;04h00m;29/01/2026 17:41;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+268911;Instalar ou desinstalar computador;29/01/2026 16:26;08h00m;29/01/2026 16:33;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268982;Elaborar laudo técnico de equipamento;30/01/2026 08:36;08h00m;30/01/2026 14:59;Executores: 2º Nível - Distrito Federal - Região 1;Fechada;Ministério das Mulheres
+268983;Revogar conta na plataforma Microsoft 365 (Desativar Login e E-mail);30/01/2026 08:43;04h00m;30/01/2026 08:52;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+269174;Alterar atributos da conta de e-mail;30/01/2026 11:48;04h00m;30/01/2026 12:05;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres
+269342;Vincular ou desvincular e-mail de caixa compartilhada;30/01/2026 15:52;04h00m;30/01/2026 17:01;Executores: 3º Nível - Segurança de TIC - Autenticação e Acessos;Fechada;Ministério das Mulheres

@@ -1,186 +1,179 @@
-#include "abb.h"
 #include <stdlib.h>
+#include "../include/abb.h"
+#include "../include/binio.h"
 
-typedef struct no_abb_ {
-    REGISTRO_INDICE *reg;
-    struct no_abb_ *esq;
-    struct no_abb_ *dir;
-} NO_ABB;
+typedef struct no {
+    CHAVE chave;
+    OFFSETS offs;
+    struct no *esq, *dir;
+} NO;
 
-struct abb_ {
-    NO_ABB *raiz;
-    TipoChave tipo;
-    int tamanho; /* Quantidade de chaves distintas */
-    MetricasArvore metricas;
+struct abb {
+    NO *raiz;
+    long n_chaves;
+    ARV_STATS st;
 };
 
-static NO_ABB *criar_no(TipoChave tipo, ValorChave chave, long offset) {
-    NO_ABB *n = (NO_ABB *)malloc(sizeof(NO_ABB));
-    if (n == NULL) return NULL;
-    n->reg = reg_criar(tipo, chave, offset);
-    if (n->reg == NULL) {
-        free(n);
-        return NULL;
+/* Pilha dinâmica: a ABB pode degenerar em lista, então nada aqui é recursivo. */
+typedef struct { NO *no; int aux; } ELEM;
+typedef struct { ELEM *v; size_t n, cap; } PILHA;
+
+static bool pilha_push(PILHA *p, NO *no, int aux) {
+    if (p->n == p->cap) {
+        size_t nc = p->cap ? p->cap * 2 : 64;
+        ELEM *t = realloc(p->v, nc * sizeof *t);
+        if (!t) return false;
+        p->v = t;
+        p->cap = nc;
     }
-    n->esq = NULL;
-    n->dir = NULL;
+    p->v[p->n].no = no;
+    p->v[p->n].aux = aux;
+    p->n++;
+    return true;
+}
+
+static void no_liberar(NO *n) {
+    chave_liberar(&n->chave);
+    offsets_liberar(&n->offs);
+    free(n);
+}
+
+static NO *no_criar(const CHAVE *k, off_t off) {
+    NO *n = calloc(1, sizeof *n);
+    if (!n) return NULL;
+    if (!chave_copiar(&n->chave, k)) { free(n); return NULL; }
+    offsets_iniciar(&n->offs);
+    if (!offsets_adicionar(&n->offs, off)) { no_liberar(n); return NULL; }
     return n;
 }
 
-ABB *abb_criar(TipoChave tipo) {
-    ABB *t = (ABB *)calloc(1, sizeof(ABB));
-    if (t != NULL) {
-        t->tipo = tipo;
+ABB *abb_criar(void) {
+    return calloc(1, sizeof(ABB));
+}
+
+void abb_apagar(ABB **a) {
+    if (!a || !*a) return;
+    PILHA p = {0};
+    if ((*a)->raiz) pilha_push(&p, (*a)->raiz, 0);
+    while (p.n > 0) {
+        NO *n = p.v[--p.n].no;
+        if (n->esq) pilha_push(&p, n->esq, 0);
+        if (n->dir) pilha_push(&p, n->dir, 0);
+        no_liberar(n);
     }
-    return t;
+    free(p.v);
+    free(*a);
+    *a = NULL;
 }
 
-static void apagar_no(NO_ABB *r) {
-    if (r == NULL) return;
-    apagar_no(r->esq);
-    apagar_no(r->dir);
-    reg_apagar(&r->reg);
-    free(r);
-}
-
-void abb_apagar(ABB **t) {
-    if (t == NULL || *t == NULL) return;
-    apagar_no((*t)->raiz);
-    free(*t);
-    *t = NULL;
-}
-
-static NO_ABB *inserir_no(ABB *t, NO_ABB *r, ValorChave chave, long offset, bool *ok) {
-    if (r == NULL) {
-        NO_ABB *novo = criar_no(t->tipo, chave, offset);
-        if (novo != NULL) {
-            t->tamanho++;
-            *ok = true;
-        }
-        return novo;
+int abb_inserir(ABB *a, const CHAVE *k, off_t offset) {
+    NO **pp = &a->raiz;
+    while (*pp) {
+        int c = chave_comparar(k, &(*pp)->chave);
+        a->st.comp_insercao++;
+        if (c == 0)                                   /* chave repetida: só acrescenta o offset */
+            return offsets_adicionar(&(*pp)->offs, offset) ? 0 : -1;
+        pp = (c < 0) ? &(*pp)->esq : &(*pp)->dir;
     }
-
-    t->metricas.comparacoes_insercao++;
-    int cmp = reg_comparar_chave(r->reg, t->tipo, chave);
-
-    if (cmp < 0) {
-        r->esq = inserir_no(t, r->esq, chave, offset, ok);
-    } else if (cmp > 0) {
-        r->dir = inserir_no(t, r->dir, chave, offset, ok);
-    } else {
-        /* Chave já existe: apenas anexa o novo offset */
-        *ok = reg_adicionar_offset(r->reg, offset);
-    }
-    return r;
+    NO *n = no_criar(k, offset);
+    if (!n) return -1;
+    *pp = n;
+    a->n_chaves++;
+    return 0;
 }
 
-bool abb_inserir(ABB *t, ValorChave chave, long offset) {
-    if (t == NULL) return false;
-    bool ok = false;
-    t->raiz = inserir_no(t, t->raiz, chave, offset, &ok);
-    return ok;
-}
-
-const long *abb_buscar(ABB *t, ValorChave chave, int *qtd_offsets) {
-    if (qtd_offsets != NULL) *qtd_offsets = 0;
-    if (t == NULL) return NULL;
-
-    NO_ABB *atual = t->raiz;
-    while (atual != NULL) {
-        t->metricas.comparacoes_busca++;
-        int cmp = reg_comparar_chave(atual->reg, t->tipo, chave);
-        if (cmp == 0) {
-            return reg_get_offsets(atual->reg, qtd_offsets);
-        }
-        atual = (cmp < 0) ? atual->esq : atual->dir;
+const OFFSETS *abb_buscar(ABB *a, const CHAVE *k) {
+    NO *n = a->raiz;
+    while (n) {
+        int c = chave_comparar(k, &n->chave);
+        a->st.comp_busca++;
+        if (c == 0) return &n->offs;
+        n = (c < 0) ? n->esq : n->dir;
     }
     return NULL;
 }
 
-int abb_tamanho(const ABB *t) {
-    return t == NULL ? 0 : t->tamanho;
-}
+long abb_num_chaves(const ABB *a) { return a->n_chaves; }
+ARV_STATS abb_stats(const ABB *a) { return a->st; }
 
-/* Convenção: árvore vazia = 0, folha = 1 */
-static int altura_no(const NO_ABB *r) {
-    if (r == NULL) return 0;
-    int he = altura_no(r->esq);
-    int hd = altura_no(r->dir);
-    return 1 + (he > hd ? he : hd);
-}
-
-int abb_altura(const ABB *t) {
-    return t == NULL ? 0 : altura_no(t->raiz);
-}
-
-MetricasArvore abb_get_metricas(const ABB *t) {
-    MetricasArvore vazia = {0, 0, 0, 0};
-    return t == NULL ? vazia : t->metricas;
-}
-
-void abb_resetar_metricas(ABB *t) {
-    if (t != NULL) {
-        t->metricas.comparacoes_insercao = 0;
-        t->metricas.comparacoes_busca = 0;
-        t->metricas.rotacoes = 0;
-        t->metricas.recoloracoes = 0;
+int abb_altura(const ABB *a) {
+    if (!a->raiz) return -1;
+    PILHA p = {0};
+    int maior = 0;
+    pilha_push(&p, a->raiz, 0);
+    while (p.n > 0) {
+        ELEM e = p.v[--p.n];
+        if (e.aux > maior) maior = e.aux;
+        if (e.no->esq) pilha_push(&p, e.no->esq, e.aux + 1);
+        if (e.no->dir) pilha_push(&p, e.no->dir, e.aux + 1);
     }
+    free(p.v);
+    return maior;
 }
 
-/* Serialização em pré-ordem com marcador de presença (1 = nó, 0 = NULL) */
-static void salvar_pre_ordem(const NO_ABB *r, FILE *fp) {
-    unsigned char existe = (r != NULL) ? 1 : 0;
-    fwrite(&existe, sizeof(unsigned char), 1, fp);
-    if (r == NULL) return;
+/* ---- persistência: pré-ordem; cada nó grava chave, offsets e flags (bit0 = tem esq, bit1 = tem dir) ---- */
 
-    reg_salvar_dados(fp, r->reg);
-    salvar_pre_ordem(r->esq, fp);
-    salvar_pre_ordem(r->dir, fp);
-}
-
-void abb_salvar_nos(const ABB *t, FILE *fp) {
-    if (t == NULL || fp == NULL) return;
-    fwrite(&t->tamanho, sizeof(int), 1, fp);
-    salvar_pre_ordem(t->raiz, fp);
-}
-
-static NO_ABB *carregar_pre_ordem(TipoChave tipo, FILE *fp, bool *erro) {
-    unsigned char existe = 0;
-    if (fread(&existe, sizeof(unsigned char), 1, fp) != 1) {
-        *erro = true;
-        return NULL;
+bool abb_salvar(const ABB *a, FILE *f) {
+    PILHA p = {0};
+    bool ok = true;
+    if (a->raiz) ok = pilha_push(&p, a->raiz, 0);
+    while (ok && p.n > 0) {
+        NO *n = p.v[--p.n].no;
+        ok = chave_salvar(f, &n->chave) && offsets_salvar(f, &n->offs)
+             && bin_w_u8(f, (n->esq ? 1u : 0u) | (n->dir ? 2u : 0u));
+        if (ok && n->dir) ok = pilha_push(&p, n->dir, 0);
+        if (ok && n->esq) ok = pilha_push(&p, n->esq, 0);
     }
-    if (!existe) return NULL;
+    free(p.v);
+    return ok;
+}
 
-    NO_ABB *n = (NO_ABB *)malloc(sizeof(NO_ABB));
-    if (n == NULL) {
-        *erro = true;
-        return NULL;
-    }
-    n->reg = reg_carregar_dados(fp, tipo);
-    if (n->reg == NULL) {
+static NO *ler_no(FILE *f, ChaveTipo tipo, unsigned *flags) {
+    NO *n = calloc(1, sizeof *n);
+    if (!n) return NULL;
+    if (!chave_carregar(f, tipo, &n->chave)) { free(n); return NULL; }
+    if (!offsets_carregar(f, &n->offs) || !bin_r_u8(f, flags) || *flags > 3) {
+        chave_liberar(&n->chave);
+        offsets_liberar(&n->offs);
         free(n);
-        *erro = true;
         return NULL;
     }
-    n->esq = carregar_pre_ordem(tipo, fp, erro);
-    n->dir = carregar_pre_ordem(tipo, fp, erro);
     return n;
 }
 
-bool abb_carregar_nos(ABB *t, FILE *fp) {
-    if (t == NULL || fp == NULL) return false;
-    apagar_no(t->raiz);
-    t->raiz = NULL;
+ABB *abb_carregar(FILE *f, ChaveTipo tipo, uint64_t n_nos) {
+    ABB *a = abb_criar();
+    if (!a) return NULL;
+    if (n_nos == 0) return a;
 
-    if (fread(&t->tamanho, sizeof(int), 1, fp) != 1) return false;
-    bool erro = false;
-    t->raiz = carregar_pre_ordem(t->tipo, fp, &erro);
-    if (erro) {
-        apagar_no(t->raiz);
-        t->raiz = NULL;
-        t->tamanho = 0;
-        return false;
+    PILHA p = {0};
+    unsigned fl;
+    uint64_t lidos = 0;
+    bool ok = true;
+
+    NO *r = ler_no(f, tipo, &fl);
+    if (!r) { abb_apagar(&a); return NULL; }
+    a->raiz = r;
+    lidos = 1;
+    a->n_chaves = 1;
+    if (fl) ok = pilha_push(&p, r, (int)fl);
+
+    while (ok && p.n > 0) {
+        size_t t = p.n - 1;
+        int pend = p.v[t].aux;
+        if (pend == 0) { p.n--; continue; }
+        NO *pai = p.v[t].no;
+        bool esq = (pend & 1) != 0;
+        p.v[t].aux = esq ? (pend & ~1) : (pend & ~2);
+        if (lidos >= n_nos) { ok = false; break; }
+        NO *c = ler_no(f, tipo, &fl);
+        if (!c) { ok = false; break; }
+        lidos++;
+        a->n_chaves++;
+        if (esq) pai->esq = c; else pai->dir = c;
+        if (fl && !pilha_push(&p, c, (int)fl)) ok = false;
     }
-    return true;
+    free(p.v);
+    if (!ok || lidos != n_nos) { abb_apagar(&a); return NULL; }
+    return a;
 }

@@ -1,0 +1,3 @@
+# Busca complexa (indices em unidade e situacao): uniao (OU) sem registros repetidos
+KEY|unidade|Ministério das Mulheres
+KEY|situacao|Fechada
