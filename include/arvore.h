@@ -8,8 +8,7 @@
 #include "offsets.h"
 #include "arv_stats.h"
 
-/* Interface única sobre os três TADs (abb, avl, rubro_negra). Cada árvore é um TAD independente
-   (abb.c, avl.c, rubro_negra.c) com as mesmas operações; este módulo só despacha pelo tipo. */
+//Interface única sobre os três arvores (abb, avl, rubro_negra) Cada árvore é um TAD independente (abb.c, avl.c, rubro_negra.c) com as mesmas operações
 typedef enum { ARV_ABB = 0, ARV_AVL = 1, ARV_RUBRO_NEGRA = 2 } ArvTipo;
 
 typedef struct arvore ARVORE;

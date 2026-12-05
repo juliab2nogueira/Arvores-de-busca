@@ -5,18 +5,19 @@
 #include <stdint.h>
 #include <stdio.h>
 
-/* Leitura/escrita binária portável (little-endian explícito) usada na persistência dos índices.
-   Todas as funções devolvem false em caso de erro de E/S ou dado inválido. */
-bool bin_w_u8(FILE *f, unsigned v);
-bool bin_w_u32(FILE *f, uint32_t v);
-bool bin_w_u64(FILE *f, uint64_t v);
-bool bin_w_dbl(FILE *f, double v);
-bool bin_w_str(FILE *f, const char *s);
+//funções que gravam e leem números e textos no arquivo de índice
+//gravam um valor no arquivo(escrita)
+bool bin_w_u8(FILE *f, unsigned v);//int
+bool bin_w_u32(FILE *f, uint32_t v);//int
+bool bin_w_u64(FILE *f, uint64_t v);//int
+bool bin_w_dbl(FILE *f, double v);//double
+bool bin_w_str(FILE *f, const char *s);//string
 
-bool bin_r_u8(FILE *f, unsigned *v);
-bool bin_r_u32(FILE *f, uint32_t *v);
-bool bin_r_u64(FILE *f, uint64_t *v);
-bool bin_r_dbl(FILE *f, double *v);
-bool bin_r_str(FILE *f, char **s);   /* aloca; o chamador libera com free() */
+//lê um valor do arquivo(leitura)
+bool bin_r_u8(FILE *f, unsigned *v);//int
+bool bin_r_u32(FILE *f, uint32_t *v);//int
+bool bin_r_u64(FILE *f, uint64_t *v);//int
+bool bin_r_dbl(FILE *f, double *v);//double
+bool bin_r_str(FILE *f, char **s);//aloca memória para o texto lido, quem chamou precisa liberar
 
 #endif

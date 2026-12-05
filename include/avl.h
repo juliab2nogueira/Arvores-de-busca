@@ -8,8 +8,7 @@
 #include "offsets.h"
 #include "arv_stats.h"
 
-/* TAD AVL: árvore binária de busca balanceada por alturas (fator de balanceamento em {-1,0,1}).
-   Altura pública: número de arestas do maior caminho raiz->folha (árvore vazia = -1). */
+//AVL arvore balanceada de busca balanceada pela altura 
 typedef struct avl AVL;
 
 AVL *avl_criar(void);
