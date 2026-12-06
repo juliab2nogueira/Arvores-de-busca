@@ -1,10 +1,11 @@
+//chave -- valor da coluna escolhida para indexar
 #ifndef CHAVE_H
 #define CHAVE_H
 
 #include <stdbool.h>
 #include <stdio.h>
 
-/* TAD CHAVE: valor de uma coluna usado como chave de indexação. */
+//valor da coluna usado como chave de indexação
 typedef enum {
     CHAVE_INT = 0,
     CHAVE_DOUBLE = 1,
@@ -12,26 +13,31 @@ typedef enum {
     CHAVE_STRING = 3
 } ChaveTipo;
 
+// uma chave: o tipo e o valor
 typedef struct {
     ChaveTipo tipo;
     union {
-        long long i;   /* CHAVE_INT e CHAVE_BOOL (0/1) */
-        double d;      /* CHAVE_DOUBLE */
-        char *s;       /* CHAVE_STRING (alocada) */
+        long long i;//CHAVE_INT e CHAVE_BOOL
+        double d;//CHAVE_DOUBLE
+        char *s;//CHAVE_STRING
     } v;
 } CHAVE;
 
+//devovelve o nome do tipo da chave 
 const char *chave_tipo_nome(ChaveTipo t);
 
-/* Converte texto na chave do tipo dado. Retorna false se o texto não for um valor válido
-   do tipo (ex.: campo numérico vazio). Strings são copiadas (liberar com chave_liberar). */
+// converte um texto em chave do tipo pedido
 bool chave_de_texto(ChaveTipo tipo, const char *texto, CHAVE *out);
 
-int chave_comparar(const CHAVE *a, const CHAVE *b);          /* <0, 0, >0 */
-bool chave_copiar(CHAVE *dst, const CHAVE *src);             /* cópia profunda */
+//compara duas chaves do mesmo tipo
+int chave_comparar(const CHAVE *a, const CHAVE *b);   
+//copia chave 
+bool chave_copiar(CHAVE *dst, const CHAVE *src);
+//libera memória alocada para a chave
 void chave_liberar(CHAVE *k);
-
+//grava a chave no arquivo de índice
 bool chave_salvar(FILE *f, const CHAVE *k);
+//lê a chave do arquivo de índice do tipo informado
 bool chave_carregar(FILE *f, ChaveTipo tipo, CHAVE *k);
 
 #endif
