@@ -5,17 +5,19 @@
 #include <stdio.h>
 #include <sys/types.h>
 
-/* Leitores dos datasets: leitura sequencial (um registro por vez) com o offset de cada registro.
-   O visitante recebe o offset em bytes do início do registro e os campos na ORDEM CANÔNICA das colunas
-   do dataset (ver dataset.c); campo ausente vem como "". Retornar false interrompe a leitura. */
+//Função que o leitor chama a cada registro lido
+//recebe o offset do registro, os valores das colunas (como texto, "" se estiver vazio) e um ponteiro de contexto
+//se ela devolver false, a leitura para
 typedef bool (*REG_VISITOR)(off_t offset, char *const *valores, int ncols, void *ctx);
 
-// limite > 0: só os primeiros 'limite' registros válidos; 0 = todos
+//le o arquivo de asteroides um registro por vez
 bool nasa_varrer_registros(const char *caminho, long limite, REG_VISITOR f, void *ctx);
+//le o arquivo de chamados um registro por vez
 bool chamados_varrer_registros(const char *caminho, long limite, REG_VISITOR f, void *ctx);
 
-// Lê direto do arquivo o registro que começa em 'offset' (sem '\r'/'\n' finais). false se falhar.
+//vai direto ao offset no arquivo de asteroides e copia o registro para buf
 bool nasa_ler_registro(FILE *f, off_t offset, char *buf, size_t tam);
+//vai direto ao offset no arquivo de chamados e copia o registro para buf
 bool chamados_ler_registro(FILE *f, off_t offset, char *buf, size_t tam);
 
 #endif

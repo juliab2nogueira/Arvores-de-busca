@@ -8,8 +8,7 @@
 #include "offsets.h"
 #include "arv_stats.h"
 
-/* TAD RUBRO_NEGRA: árvore rubro-negra (raiz preta, vermelho sem filho vermelho, mesma altura
-   negra em todos os caminhos). Altura pública: arestas do maior caminho raiz->folha (vazia = -1). */
+//TAD RUBRO_NEGRA: árvore rubro-negra (raiz preta, vermelho sem filho vermelho, mesma altura negra em todos os caminhos).
 typedef struct rubro_negra RUBRO_NEGRA;
 
 RUBRO_NEGRA *rb_criar(void);

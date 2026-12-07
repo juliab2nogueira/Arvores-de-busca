@@ -13,7 +13,7 @@ typedef struct avl AVL;
 
 AVL *avl_criar(void);
 void avl_apagar(AVL **a);
-int avl_inserir(AVL *a, const CHAVE *k, off_t offset);      /* 0 = ok, -1 = erro de memória */
+int avl_inserir(AVL *a, const CHAVE *k, off_t offset);
 const OFFSETS *avl_buscar(AVL *a, const CHAVE *k);
 long avl_num_chaves(const AVL *a);
 int avl_altura(const AVL *a);

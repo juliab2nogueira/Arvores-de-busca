@@ -3,7 +3,8 @@
 
 #include <stddef.h>
 
-/* Copia src em dest convertendo cp1252 -> UTF-8 quando src não for UTF-8 válido */
+//copiaia o texto src para dest se src estiver em cp1252 (Windows), converte para UTF-8
+// se src já for UTF-8 válido, a cópia sai igual; tam é o tamanho de dest
 void utf8_normalizar(const char *src, char *dest, size_t tam);
 
 #endif
