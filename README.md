@@ -1,4 +1,4 @@
-# Busca-e-organizacao-de-dados
+# Arvores-de-busca
 Projeto 2 da disciplina SCC0202 - Algoritmos e Estruturas de Dados I (ICMC USP): índices em árvores de busca (ABB, AVL e rubro-negra) sobre os datasets de asteroides da NASA e de [Chamados de TI do MDHC, MIR e MMulheres](https://dados.gov.br/dados/conjuntos-dados/chamados-de-tecnologia-da-informacao-do-mdhc-mir-e-mmulheres).
 
 ## Autores
