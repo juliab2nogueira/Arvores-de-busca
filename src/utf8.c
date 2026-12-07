@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "../include/utf8.h"
 
-/* Conversão cp1252 -> UTF-8 (datasets em cp1252, consultas em UTF-8) */
+//verifica se o texto ja esta bem formado em utf8
 static bool utf8_valido(const char *s) {
     const unsigned char *p = (const unsigned char *)s;
     while (*p) {
@@ -19,7 +19,9 @@ static bool utf8_valido(const char *s) {
     return true;
 }
 
+//converte texto para utf8 mantendo compatibilidade com cp1252
 void utf8_normalizar(const char *src, char *dest, size_t tam) {
+    //tabela de caracteres especiais de cp1252
     static const unsigned short cp[32] = {
         0x20AC, 0x81, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021,
         0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0x8D, 0x017D, 0x8F,
@@ -29,6 +31,7 @@ void utf8_normalizar(const char *src, char *dest, size_t tam) {
     if (!dest || tam == 0) return;
     dest[0] = '\0';
     if (!src) return;
+    //copia direto se ja for utf8 valido
     if (utf8_valido(src)) {
         snprintf(dest, tam, "%s", src);
         return;
@@ -37,6 +40,7 @@ void utf8_normalizar(const char *src, char *dest, size_t tam) {
     for (size_t i = 0; src[i] && j + 4 < tam; i++) {
         unsigned char c = (unsigned char)src[i];
         unsigned v = c < 0x80 ? c : (c < 0xA0 ? cp[c - 0x80] : c);
+        //monta a sequencia de bytes no destino
         if (v < 0x80) {
             dest[j++] = (char)v;
         } else if (v < 0x800) {
